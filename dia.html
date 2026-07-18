@@ -1,0 +1,94 @@
+<form id="prediction-form" class="p-6 border-b">
+    <div class="grid md:grid-cols-2 gap-6">
+        <div>
+            <!-- Gender Dropdown -->
+            <div class="mb-4">
+                <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                <select id="gender" name="gender" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Age</label>
+                <input type="number" id="age" name="age" min="1" max="100" class="w-full p-2 border border-gray-300 rounded-md" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="pregnancies" class="block text-sm font-medium text-gray-700 mb-1">Pregnancies</label>
+                <input type="number" id="pregnancies" name="pregnancies" min="0" max="20" class="w-full p-2 border border-gray-300 rounded-md" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="glucose" class="block text-sm font-medium text-gray-700 mb-1">Glucose (mg/dL)</label>
+                <input type="number" id="glucose" name="glucose" min="50" max="300" class="w-full p-2 border border-gray-300 rounded-md" required>
+                <small class="text-gray-500">Fasting blood glucose level</small>
+            </div>
+
+            <div class="mb-4">
+                <label for="blood_pressure" class="block text-sm font-medium text-gray-700 mb-1">Blood Pressure (mm Hg)</label>
+                <input type="number" id="blood_pressure" name="blood_pressure" min="40" max="200" class="w-full p-2 border border-gray-300 rounded-md" required>
+                <small class="text-gray-500">Diastolic blood pressure</small>
+            </div>
+        </div>
+
+        <div>
+            <div class="mb-4">
+                <label for="skin_thickness" class="block text-sm font-medium text-gray-700 mb-1">Skin Thickness (mm)</label>
+                <input type="number" id="skin_thickness" name="skin_thickness" min="0" max="100" step="0.1" class="w-full p-2 border border-gray-300 rounded-md" required>
+                <small class="text-gray-500">Triceps skin fold thickness</small>
+            </div>
+
+            <div class="mb-4">
+                <label for="insulin" class="block text-sm font-medium text-gray-700 mb-1">Insulin (μU/ml)</label>
+                <input type="number" id="insulin" name="insulin" min="0" max="1000" class="w-full p-2 border border-gray-300 rounded-md" required>
+                <small class="text-gray-500">2-Hour serum insulin</small>
+            </div>
+
+            <div class="mb-4">
+                <label for="bmi" class="block text-sm font-medium text-gray-700 mb-1">BMI (kg/m²)</label>
+                <input type="number" id="bmi" name="bmi" min="10" max="80" step="0.1" class="w-full p-2 border border-gray-300 rounded-md" required>
+                <small class="text-gray-500">Body Mass Index</small>
+            </div>
+
+            <div class="mb-4">
+                <label for="diabetes_pedigree_function" class="block text-sm font-medium text-gray-700 mb-1">Diabetes Pedigree Function</label>
+                <input type="number" id="diabetes_pedigree_function" name="diabetes_pedigree_function" min="0.078" max="2.5" step="0.001" class="w-full p-2 border border-gray-300 rounded-md" required>
+                <small class="text-gray-500">Family history of diabetes</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <button type="button" id="calculate-risk" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition">Calculate Risk</button>
+    </div>
+</form>
+
+<script>
+    const gender = document.getElementById('gender');
+    const age = document.getElementById('age');
+    const pregnancies = document.getElementById('pregnancies');
+
+    function togglePregnancyInput() {
+        const selectedGender = gender.value;
+        const ageValue = parseInt(age.value) || 0;
+
+        if (selectedGender === 'male') {
+            pregnancies.disabled = true;
+            pregnancies.value = '';
+        } else if (selectedGender === 'female') {
+            pregnancies.disabled = ageValue < 18;
+            if (ageValue < 18) {
+                pregnancies.value = '';
+            }
+        } else {
+            pregnancies.disabled = true;
+            pregnancies.value = '';
+        }
+    }
+
+    gender.addEventListener('change', togglePregnancyInput);
+    age.addEventListener('input', togglePregnancyInput);
+</script>
